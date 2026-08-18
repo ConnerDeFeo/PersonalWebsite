@@ -17,7 +17,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     endDate: "Present",
     position: "Computer Systems Intern",
     image: "/Linde.jpg",
-    bullets: [],
+    bullets: [
+      "Collaborated with a data scientist to design and deploy a full-stack production forecasting tool that saves ∼$40k/year in time savings for plant managers and ∼$200k/year from increased production schedule efficiency",
+      "Built solo with ASP.NET REST API backend and a React + TypeScript frontend, backed by PostgreSQL. Containerized with Podman and deployed to Azure Kubernetes Service"
+    ],
   },
   {
     name: "Accessible Learning Labs",
@@ -28,17 +31,6 @@ export const EXPERIENCES: ExperienceItem[] = [
     bullets: [
       "Lead a team of 3 software engineers using Agile methodologies to design and implement educational labs on AI bias and hallucinations",
       "Architected and developed full-stack features using React, Node.js, and PostgreSQL for deployment across 9 academic institutions",
-    ],
-  },
-  {
-    name: "Accessible Learning Labs",
-    startDate: "Jan 2025",
-    endDate: "Jan 2026",
-    position: "Software Engineer",
-    image: "/ALL.svg",
-    bullets: [
-      "Built a research web platform (React, Node.js, PostgreSQL) used by 600+ participants and adopted for recurring studies",
-      "Presented at CCNSE on the impact of accessible software in education and research",
     ],
   },
   {
@@ -53,6 +45,17 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Consistently delivered sprint work 20–40% ahead of estimates",
     ],
   },
+  {
+    name: "Accessible Learning Labs",
+    startDate: "Jan 2025",
+    endDate: "Jan 2026",
+    position: "Software Engineer",
+    image: "/ALL.svg",
+    bullets: [
+      "Built a research web platform (React, Node.js, PostgreSQL) used by 600+ participants and adopted for recurring studies",
+      "Presented at CCNSE on the impact of accessible software in education and research",
+    ],
+  }
 ];
 
 export default function Experience() {

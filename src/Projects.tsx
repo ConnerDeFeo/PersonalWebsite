@@ -11,6 +11,12 @@ interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    name: "Snowball",
+    description: "AI value-investing research tool. Grades public companies across 14 fundamentals categories by reading their SEC filings with LLM sub-agents.",
+    image: "/Snowball.png",
+    technologies: ["React (TS)", "Golang", "Python", "Docker", "Kubernetes", "Terraform", "AWS", "Bedrock", "DynamoBD", "EC2"],
+  },
+  {
     name: "PeakFlow",
     description: "AI phone receptionist for roofing contractors that catches missed calls and books appointments. Dual-LLM architecture handles live conversation while a background model extracts structured job data into DynamoDB.",
     image: "/PeakFlowLogo.png",
