@@ -1,14 +1,21 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+
+const LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/experience', label: 'Experience' },
+];
 
 const Navigation = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => setScrolled(window.scrollY > 8);
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
@@ -27,106 +34,76 @@ const Navigation = () => {
     };
   }, [menuOpen]);
 
-  const links = [
-    { to: '/', label: 'Home', code: '01' },
-    { to: '/projects', label: 'Projects', code: '02' },
-    { to: '/experience', label: 'Experience', code: '03' },
-  ];
+  // "Writing" is a section of the home page. A plain #writing anchor would be
+  // read as a route by HashRouter, so pass the target through router state.
+  const goToWriting = () => {
+    setMenuOpen(false);
+    navigate('/', { state: { scrollTo: 'writing' }, replace: location.pathname === '/' });
+  };
 
-  const isActive = (to: string) => location.pathname === to;
+  const linkClass = (active: boolean) =>
+    `relative py-1 text-sm transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-aqua after:transition-opacity ${
+      active ? 'text-ink after:opacity-100' : 'text-graphite after:opacity-0 hover:text-ink'
+    }`;
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || menuOpen
-          ? 'bg-white/85 backdrop-blur-xl border-b border-[#ff5500]/[0.12]'
-          : 'bg-transparent border-b border-transparent'
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300 ${
+        scrolled || menuOpen ? 'border-line' : 'border-transparent'
+      } ${menuOpen ? 'bg-white' : 'bg-white/70'}`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-        <div className="flex justify-between items-center">
-          <Link to="/" className="group flex items-center gap-2 shrink-0" data-cursor="hover">
-            <span className="font-mono text-xl font-bold tracking-tight">
-              <span className="text-[#14171c]">C</span>
-              <span className="text-orange glow-text-soft group-hover:glow-text transition-all">D</span>
-            </span>
-            <span className="hidden sm:inline font-mono text-[10px] tracking-[0.25em] text-slate-400 uppercase">
-              / dev.sprint.build
-            </span>
-          </Link>
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+        <Link to="/" className="text-[17px] font-semibold tracking-tight text-ink">
+          Conner DeFeo
+        </Link>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
-            {links.map(({ to, label, code }) => {
-              const active = isActive(to);
-              return (
-                <Link
-                  key={to}
-                  to={to}
-                  data-cursor="hover"
-                  className={`group relative flex items-center gap-1.5 px-4 py-2 font-mono text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
-                    active ? 'text-orange' : 'text-slate-500 hover:text-[#14171c]'
-                  }`}
-                >
-                  <span className={`text-[9px] ${active ? 'text-[#ff5500]/70' : 'text-slate-300'}`}>{code}</span>
-                  <span className={active ? 'glow-text-soft' : ''}>{label}</span>
-                  {/* underline draws in on hover/active */}
-                  <span
-                    className={`absolute bottom-0 left-3 right-3 h-px bg-[#ff5500] origin-left transition-transform duration-300 ${
-                      active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
-                    style={{ boxShadow: '0 0 8px rgba(255,85,0,0.7)' }}
-                  />
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Mobile hamburger toggle */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((open) => !open)}
-            data-cursor="hover"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            className="md:hidden flex items-center justify-center p-2 -mr-2 rounded-lg text-slate-600 hover:text-orange transition-colors duration-200"
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        {/* Desktop links */}
+        <div className="hidden items-center gap-9 md:flex">
+          {LINKS.map(({ to, label }) => {
+            const active = location.pathname === to;
+            return (
+              <Link key={to} to={to} aria-current={active ? 'page' : undefined} className={linkClass(active)}>
+                {label}
+              </Link>
+            );
+          })}
+          <button type="button" onClick={goToWriting} className={linkClass(false)}>
+            Writing
           </button>
         </div>
 
-        {/* Mobile dropdown menu */}
-        <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ease-out ${
-            menuOpen ? 'max-h-72 opacity-100 mt-2' : 'max-h-0 opacity-0'
-          }`}
+        {/* Mobile hamburger toggle */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          className="-mr-2 p-2 text-ink md:hidden"
         >
-          <div className="flex flex-col gap-1 py-2">
-            {links.map(({ to, label, code }) => {
-              const active = isActive(to);
-              return (
-                <Link
-                  key={to}
-                  to={to}
-                  data-cursor="hover"
-                  onClick={() => setMenuOpen(false)}
-                  className={`group flex items-center gap-3 px-3 py-3 rounded-lg font-mono text-base font-medium transition-colors duration-200 ${
-                    active
-                      ? 'text-orange bg-[#ff5500]/[0.07] border border-[#ff5500]/25'
-                      : 'text-slate-600 border border-transparent hover:text-[#14171c] hover:bg-slate-50'
-                  }`}
-                >
-                  <span className={`text-xs ${active ? 'text-[#ff5500]/70' : 'text-slate-300'}`}>{code}</span>
-                  <span className={active ? 'glow-text-soft' : ''}>{label}</span>
-                  {active && (
-                    <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#ff5500] pulse-ring" />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
+
+      {/* Mobile menu */}
+      {menuOpen && (
+        <div className="flex flex-col border-t border-line px-6 py-2 md:hidden">
+          {LINKS.map(({ to, label }) => (
+            <Link
+              key={to}
+              to={to}
+              onClick={() => setMenuOpen(false)}
+              className={`border-b border-line py-4 text-lg ${
+                location.pathname === to ? 'text-aqua-deep' : 'text-ink'
+              }`}
+            >
+              {label}
+            </Link>
+          ))}
+          <button type="button" onClick={goToWriting} className="py-4 text-left text-lg text-ink">
+            Writing
+          </button>
+        </div>
+      )}
     </nav>
   );
 };
