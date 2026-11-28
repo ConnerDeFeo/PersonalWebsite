@@ -79,7 +79,7 @@ const HomePage = () => {
           <div className="grid gap-12 md:grid-cols-2 md:gap-20">
             <Reveal>
               <p className="eyebrow mb-5">About</p>
-              <h2 className="section-title">Building something for investors</h2>
+              <h2 className="section-title">Building for investors.</h2>
             </Reveal>
 
             <Reveal delay={100}>
