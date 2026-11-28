@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import Reveal from './components/Reveal';
 
 interface Project {
@@ -77,17 +76,6 @@ export default function Projects() {
                   <p className="mt-6 text-[13px] leading-relaxed text-mist">
                     {project.technologies.join(' · ')}
                   </p>
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${project.name}`}
-                      className="link-arrow mt-6 self-start"
-                    >
-                      Visit <ArrowUpRight size={16} />
-                    </a>
-                  )}
                 </div>
               </article>
             </Reveal>
