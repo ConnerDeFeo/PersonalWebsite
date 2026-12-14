@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Youtube } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Reveal from './components/Reveal';
 import SocialRow from './components/SocialRow';
 import SubstackIcon from './components/SubstackIcon';
-import { EMAIL, RESUME_URL, SUBSTACK_URL, YOUTUBE_URL } from './links';
+import { EMAIL, RESUME_URL, SUBSTACK_URL } from './links';
 
 const FACTS = [
   { label: 'Studying', value: 'B.S. Software Engineering, RIT' },
@@ -28,14 +28,6 @@ const CHANNELS = [
     cta: 'Read on Substack',
     href: SUBSTACK_URL,
     Icon: SubstackIcon,
-  },
-  {
-    name: 'YouTube',
-    title: 'The channel',
-    text: 'Videos from me, in one place.',
-    cta: 'Watch on YouTube',
-    href: YOUTUBE_URL,
-    Icon: Youtube,
   },
 ];
 
@@ -119,15 +111,15 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Writing & video */}
+      {/* Writing */}
       <section id="writing" className="scroll-mt-16 bg-cloud py-24 md:py-36">
         <div className="mx-auto max-w-5xl px-6">
           <Reveal className="mb-14 text-center">
-            <p className="eyebrow mb-5">Writing &amp; Video</p>
+            <p className="eyebrow mb-5">Writing</p>
             <h2 className="section-title">Ideas, out loud.</h2>
           </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="mx-auto grid max-w-xl gap-6">
             {CHANNELS.map(({ name, title, text, cta, href, Icon }, i) => (
               <Reveal key={name} delay={i * 100}>
                 <a
